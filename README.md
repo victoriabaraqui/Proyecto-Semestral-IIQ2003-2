@@ -96,3 +96,13 @@ $$Nu = \left\lbrace 0{,}825 + \frac{0{,}387\thinspace Ra^{1/6}}{\left[1+(0{,}492
 | Emisividad exterior | $\varepsilon$ [–] | 0,9 | 0,9 | [15] |
 | Temperatura interior | $T_{int}$ [°C] | 24 (Santiago) / 20 (validación) | | [12] / [6] |
 
+---
+ 
+## Método numérico
+ 
+### Elección del método
+La ecuación de gobierno es una EDP parabólica (de difusión) no lineal, porque $\hat{c}_{p,ap}$ depende de la temperatura. Se resuelve con el método de diferencias finitas FTCS (*Forward Time, Centered Space*), visto en el módulo 4 del curso, por tres razones:
+* La temperatura de cada nodo en el paso siguiente se calcula directamente con valores conocidos del paso anterior, sin resolver sistemas de ecuaciones ni iterar. Por eso la no linealidad se puede manejar de forma simple, evaluando $\hat{c}_{p,ap}$ con la temperatura del paso anterior.
+* Permite incorporar sin dificultad condiciones de borde que cambian en el tiempo (la temperatura exterior horaria y coeficientes $h$ que dependen de la temperatura de la superficie).
+* Su condición de estabilidad exige un paso de tiempo de algunos segundos, muy pequeño frente al ciclo diario, lo que además asegura una buena resolución temporal de la fusión del PCM.
+ 
