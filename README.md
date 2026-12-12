@@ -42,3 +42,42 @@ Se usa la coordenada $x$ a lo largo del espesor, con $x = 0$ en la cara interior
 Se parte de la ecuación de conservación de energía [10], con un término fuente $S_L$ que representa el calor latente del PCM:
  
 $$\rho\hat{c}_p\frac{\partial T}{\partial t} + \rho\hat{c}_p\left(v_x\frac{\partial T}{\partial x}+v_y\frac{\partial T}{\partial y}+v_z\frac{\partial T}{\partial z}\right) = k\frac{\partial^2 T}{\partial x^2} + k\left(\frac{\partial^2 T}{\partial y^2}+\frac{\partial^2 T}{\partial z^2}\right) + \mu\phi_v + S_L$$
+
+### Supuestos
+ 
+1. **Sin convección dentro del muro:** el PCM fundido queda atrapado en los poros, por lo que $\mathbf{v} = 0$ y no hay disipación viscosa.
+2. **Transferencia unidimensional:** se desprecian los efectos de borde.
+3. **Material homogéneo:** la espuma y el PCM están a la misma temperatura en cada punto y se tratan como un único continuo con $k$, $\rho$ y $\hat{c}_p$ constantes. Se desprecia la expansión de la parafina al fundirse y no hay otras fuentes de calor (la radiación solar actúa solo sobre la superficie).
+4. **Término fuente del calor latente:** con la fracción líquida $F$ (0 si el PCM está sólido y 1 si está líquido), $S_L = -\rho L_f\,\partial F/\partial t$.
+5. **Capacidad calorífica aparente:** la fusión depende solo de la temperatura local, $F = F(T)$, sin subenfriamiento. Por regla de la cadena, $\partial F/\partial t = (dF/dT)\,\partial T/\partial t$, y el calor latente se agrupa con el calor sensible.
+ 
+Con estos supuestos se obtiene la ecuación de gobierno, equivalente a la ecuación (1) de Nandy *et al.* [6]:
+ 
+$$\rho\,\hat{c}_{p,ap}(T)\,\frac{\partial T}{\partial t} = k\,\frac{\partial^2 T}{\partial x^2}, \qquad 0 < x < L,\quad t > 0$$
+ 
+donde la capacidad calorífica aparente, $\hat{c}_{p,ap}$, es igual a $\hat{c}_p$ fuera del rango de fusión y aumenta mucho dentro de él:
+ 
+$$\hat{c}_{p,ap}(T) = (1-F)\,\hat{c}_{p,s} + F\,\hat{c}_{p,l} + L_f\,N(T)$$
+ 
+$$F(T) = \begin{cases} 0 & T < T_m - \Delta T \\ \dfrac{T - T_m + \Delta T}{2\,\Delta T} & T_m - \Delta T \le T \le T_m + \Delta T \\ 1 & T > T_m + \Delta T \end{cases} \qquad N(T) = \frac{1}{\sqrt{2\pi}\,(\Delta T/3)}\exp\left[-\frac{(T-T_m)^2}{2\,(\Delta T/3)^2}\right]$$
+ 
+$N(T)$ es una gaussiana de área 1, de modo que al fundirse por completo el material absorbe exactamente $L_f$. Como Nandy *et al.* no informan el rango de fusión, se supone $\Delta T = 2$ °C (fusión entre 23 y 27 °C), del orden de los usados en simulaciones de PCM en edificios [11]. Para el muro sin PCM, $L_f = 0$ y $\hat{c}_{p,ap} = \hat{c}_p$.
+ 
+### Condiciones de borde e inicial
+ 
+* **Cara interior ($x = 0$):** convección natural con el aire de la vivienda, a $T_{int} = 24$ °C, temperatura recomendada por el Ministerio de Energía para el verano [12]:
+ 
+$$-k\frac{\partial T}{\partial x}\bigg|_{x=0} = h_{int}\big(T_{int} - T(0,t)\big)$$
+ 
+* **Cara exterior ($x = L$):** convección natural y radiación con el ambiente:
+ 
+$$-k\frac{\partial T}{\partial x}\bigg|_{x=L} = h_{ext}\big(T(L,t) - T_{ext}(t)\big), \qquad h_{ext} = h_{conv} + h_{rad}, \qquad h_{rad} = \varepsilon\sigma\big(T(L,t)+T_{ext}\big)\big(T(L,t)^2+T_{ext}^2\big)$$
+ 
+* **Coeficientes de convección:** se calculan con la correlación de Churchill y Chu para una pared vertical (ecuaciones 5 y 6 de [6]), con propiedades del aire de CoolProp [13] evaluadas a la temperatura de película:
+ 
+$$Nu = \left\{0{,}825 + \frac{0{,}387\,Ra^{1/6}}{\left[1+(0{,}492/Pr)^{9/16}\right]^{8/27}}\right\}^2, \qquad Ra = \frac{g\beta|T_s - T_{aire}|H^3}{\nu\,\alpha_{aire}}, \qquad h = \frac{Nu\,k_{aire}}{H}$$
+ 
+  Como dependen de la temperatura de la superficie, se recalculan en cada paso de tiempo.
+* **Temperatura exterior:** en el caso de Santiago, $T_{ext}(t)$ se interpola linealmente de las temperaturas horarias medidas en la estación Quinta Normal el 27 de enero de 2025 [7] (entre 14,0 y 33,3 °C), y el ciclo se repite cada 24 horas. En el caso de validación, $T_{ext} = 35$ °C constante durante 8 horas [6].
+* **Condición inicial:** $T(x,0) = T_{int}$. Para que los resultados no dependan de esta condición, el ciclo diario se repite hasta alcanzar un régimen periódico (cada día igual al anterior) y se analiza el último día. El muro sin PCM se simula durante 3 días y el muro con PCM durante 20, ya que dentro del rango de fusión su capacidad calorífica aparente es unas 22 veces mayor que $\hat{c}_p$ y su tiempo característico sube a unos 16 días.
+
