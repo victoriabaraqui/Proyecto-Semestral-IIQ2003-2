@@ -105,4 +105,28 @@ La ecuación de gobierno es una EDP parabólica (de difusión) no lineal, porque
 * La temperatura de cada nodo en el paso siguiente se calcula directamente con valores conocidos del paso anterior, sin resolver sistemas de ecuaciones ni iterar. Por eso la no linealidad se puede manejar de forma simple, evaluando $\hat{c}_{p,ap}$ con la temperatura del paso anterior.
 * Permite incorporar sin dificultad condiciones de borde que cambian en el tiempo (la temperatura exterior horaria y coeficientes $h$ que dependen de la temperatura de la superficie).
 * Su condición de estabilidad exige un paso de tiempo de algunos segundos, muy pequeño frente al ciclo diario, lo que además asegura una buena resolución temporal de la fusión del PCM.
+
+### Discretización
+El espesor del muro se divide en $n_x = 101$ nodos, con $\Delta x = L/(n_x-1) = 1$ mm. La derivada temporal se aproxima con una diferencia hacia adelante (primer orden) y la segunda derivada espacial con una diferencia central (segundo orden):
  
+$$\frac{\partial T}{\partial t}\bigg|_i^j \approx \frac{T_i^{j+1} - T_i^j}{\Delta t}, \qquad \frac{\partial^2 T}{\partial x^2}\bigg|_i^j \approx \frac{T_{i+1}^j - 2T_i^j + T_{i-1}^j}{\Delta x^2}$$
+ 
+Reemplazando en la ecuación de gobierno y despejando la temperatura en el paso siguiente, para los nodos interiores se obtiene:
+ 
+$$T_i^{j+1} = T_i^j + \Delta t\thinspace \alpha_i^j\thinspace \frac{T_{i+1}^j - 2T_i^j + T_{i-1}^j}{\Delta x^2}, \qquad \alpha_i^j = \frac{k}{\rho\thinspace \hat{c}_{p,ap}(T_i^j)}$$
+ 
+donde la difusividad $\alpha_i^j$ cambia en cada nodo y en cada paso según su temperatura.
+
+Agrupando términos, la temperatura de cada nodo interior en el paso siguiente es una combinación de las temperaturas del nodo y de sus dos vecinos en el paso anterior:
+
+$$T_i^{j+1} = a_i\thinspace T_{i-1}^j + b_i\thinspace T_i^j + c_i\thinspace T_{i+1}^j$$
+
+con los coeficientes:
+
+$$a_i = c_i = Fo_i = \frac{\alpha_i^j\thinspace \Delta t}{\Delta x^2}, \qquad b_i = 1 - 2\thinspace Fo_i$$
+
+donde $Fo_i$ es el número de Fourier local de cada nodo. Como $\alpha_i^j$ depende de la temperatura, estos coeficientes cambian en cada nodo y en cada paso de tiempo. En el código, esto se escribe en forma matricial, como visto en el curso:
+ 
+$$\mathbf{T}^{j+1} = \mathbf{T}^j + \Delta t\thinspace \boldsymbol{\alpha}^j \circ \left(\mathbf{A}\thinspace \mathbf{T}^j\right)$$
+ 
+donde $\mathbf{A}$ es una matriz tridiagonal con coeficientes $1/\Delta x^2$, $-2/\Delta x^2$ y $1/\Delta x^2$ en las filas de los nodos interiores, y con las filas de los bordes en cero, ya que esos nodos se actualizan por separado.
