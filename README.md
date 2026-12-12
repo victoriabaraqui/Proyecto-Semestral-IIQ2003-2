@@ -81,3 +81,18 @@ $$Nu = \left\lbrace 0{,}825 + \frac{0{,}387\thinspace Ra^{1/6}}{\left[1+(0{,}492
 * **Temperatura exterior:** en el caso de Santiago, $T_{ext}(t)$ se interpola linealmente de las temperaturas horarias medidas en la estación Quinta Normal el 27 de enero de 2025 [7] (entre 14,0 y 33,3 °C), y el ciclo se repite cada 24 horas. En el caso de validación, $T_{ext} = 35$ °C constante durante 8 horas [6].
 * **Condición inicial:** $T(x,0) = T_{int}$. Para que los resultados no dependan de esta condición, el ciclo diario se repite hasta alcanzar un régimen periódico (cada día igual al anterior) y se analiza el último día. El muro sin PCM se simula durante 3 días y el muro con PCM durante 20, ya que dentro del rango de fusión su capacidad calorífica aparente es unas 22 veces mayor que $\hat{c}_p$ y su tiempo característico sube a unos 16 días.
 
+### Parámetros
+ 
+| Parámetro | Símbolo | Con PCM | Sin PCM | Fuente |
+|---|---|---|---|---|
+| Conductividad térmica | $k$ [W/(m·K)] | 0,187 | 0,041 | [6] |
+| Densidad | $\rho$ [kg/m³] | 493 | 80 | [6] |
+| Calor específico | $\hat{c}_p$ [J/(kg·K)] | 2340 | 1300 | [6] |
+| Calor latente de fusión | $L_f$ [J/kg] | 82 459 | – | [6] |
+| Temperatura de fusión | $T_m$ [°C] | 25 | – | [6] |
+| Semiancho del rango de fusión | $\Delta T$ [°C] | 2 | – | Supuesto [11] |
+| Espesor del muro | $L$ [m] | 0,1 | 0,1 | [6] |
+| Altura del muro | $H$ [m] | 2,30 | 2,30 | [14] |
+| Emisividad exterior | $\varepsilon$ [–] | 0,9 | 0,9 | [15] |
+| Temperatura interior | $T_{int}$ [°C] | 24 (Santiago) / 20 (validación) | | [12] / [6] |
+
