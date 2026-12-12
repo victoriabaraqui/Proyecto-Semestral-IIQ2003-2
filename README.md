@@ -36,3 +36,9 @@ Se usa la coordenada $x$ a lo largo del espesor, con $x = 0$ en la cara interior
 * **Unidimensional:** el espesor es unas 23 veces menor que la altura del muro ($L/H = 0{,}043$), por lo que la temperatura solo varía a través del espesor.
 * **No estacionario:** la temperatura exterior cambia durante el día y el tiempo característico de conducción, $L^2/\alpha$, es de unas 7 h sin PCM y 17 h con PCM (sin considerar el calor latente), del mismo orden que el ciclo diario.
 * **Se resuelve el perfil en $x$:** el número de Biot es mayor que 0,1 en ambas caras, por lo que la temperatura no es uniforme dentro del muro.
+
+### Ecuación de gobierno
+ 
+Se parte de la ecuación de conservación de energía [10], con un término fuente $S_L$ que representa el calor latente del PCM:
+ 
+$$\rho\hat{c}_p\frac{\partial T}{\partial t} + \rho\hat{c}_p\left(v_x\frac{\partial T}{\partial x}+v_y\frac{\partial T}{\partial y}+v_z\frac{\partial T}{\partial z}\right) = k\frac{\partial^2 T}{\partial x^2} + k\left(\frac{\partial^2 T}{\partial y^2}+\frac{\partial^2 T}{\partial z^2}\right) + \mu\phi_v + S_L$$
