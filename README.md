@@ -130,3 +130,17 @@ donde $Fo_i$ es el número de Fourier local de cada nodo. Como $\alpha_i^j$ depe
 $$\mathbf{T}^{j+1} = \mathbf{T}^j + \Delta t\thinspace \boldsymbol{\alpha}^j \circ \left(\mathbf{A}\thinspace \mathbf{T}^j\right)$$
  
 donde $\mathbf{A}$ es una matriz tridiagonal con coeficientes $1/\Delta x^2$, $-2/\Delta x^2$ y $1/\Delta x^2$ en las filas de los nodos interiores, y con las filas de los bordes en cero, ya que esos nodos se actualizan por separado.
+
+### Condiciones de borde discretizadas
+Las temperaturas de los nodos de los bordes se despejan de las condiciones de borde convectivas, aproximando la derivada con una diferencia de segundo orden hacia un lado:
+ 
+$$\frac{\partial T}{\partial x}\bigg|_{x=0} \approx \frac{-3T_0 + 4T_1 - T_2}{2\Delta x}, \qquad \frac{\partial T}{\partial x}\bigg|_{x=L} \approx \frac{3T_N - 4T_{N-1} + T_{N-2}}{2\Delta x}$$
+ 
+Reemplazando en las condiciones de borde y despejando:
+ 
+$$T_0 = \frac{k(4T_1 - T_2) + 2\Delta x\thinspace h_{int}T_{int}}{3k + 2\Delta x\thinspace h_{int}}, \qquad T_N = \frac{k(4T_{N-1} - T_{N-2}) + 2\Delta x\thinspace h_{ext}T_{ext}}{3k + 2\Delta x\thinspace h_{ext}}$$
+ 
+### Estabilidad
+El método FTCS es estable si el número de Fourier cumple $Fo = \alpha\thinspace \Delta t/\Delta x^2 \le 0{,}5$ [15]. Como $\hat{c}_{p,ap} \ge \hat{c}_p$, la difusividad máxima ocurre fuera del rango de fusión, $\alpha_{max} = k/(\rho\thinspace \hat{c}_p)$. Se usa $Fo = 0{,}45$ con $\alpha_{max}$, lo que da:
+* $\Delta t = 2{,}78$ s para el muro con PCM.
+* $\Delta t = 1{,}14$ s para el muro sin PCM.
