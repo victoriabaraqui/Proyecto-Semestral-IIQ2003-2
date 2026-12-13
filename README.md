@@ -141,13 +141,17 @@ Reemplazando en las condiciones de borde y despejando:
 $$T_0 = \frac{k(4T_1 - T_2) + 2\Delta x\thinspace h_{int}T_{int}}{3k + 2\Delta x\thinspace h_{int}}, \qquad T_N = \frac{k(4T_{N-1} - T_{N-2}) + 2\Delta x\thinspace h_{ext}T_{ext}}{3k + 2\Delta x\thinspace h_{ext}}$$
  
 ### Estabilidad
-El método FTCS es estable si el número de Fourier cumple $Fo = \alpha\thinspace \Delta t/\Delta x^2 \le 0{,}5$ [15]. Como $\hat{c}_{p,ap} \ge \hat{c}_p$, la difusividad máxima ocurre fuera del rango de fusión, $\alpha_{max} = k/(\rho\thinspace \hat{c}_p)$. Se usa $Fo = 0{,}45$ con $\alpha_{max}$, lo que da:
-* $\Delta t = 2{,}78$ s para el muro con PCM.
-* $\Delta t = 1{,}14$ s para el muro sin PCM.
+El método FTCS es estable si el número de Fourier cumple $`Fo = \alpha\thinspace \Delta t/\Delta x^2 \le 0{,}5`$ [15]. Como $`\hat{c}_{p,ap} \ge \hat{c}_p`$, la difusividad máxima ocurre fuera del rango de fusión, $`\alpha_{max} = k/(\rho\thinspace \hat{c}_p)`$. Se usa $`Fo = 0{,}45`$ con $`\alpha_{max}`$, lo que da:
+* $`\Delta t = 2{,}78`$ s para el muro con PCM.
+* $`\Delta t = 1{,}14`$ s para el muro sin PCM.
 
 ### Cálculo de las métricas
 * **Flujo de calor hacia el interior:** $q(t) = k\thinspace \partial T/\partial x|_{x=0}$, calculado con la misma diferencia de segundo orden (positivo cuando el calor entra a la vivienda).
-* **Energía que entra en la tarde:** se integra solo la parte positiva de $q(t)$ entre las 12:00 y las 20:00 del último día, con la regla del trapecio (`np.trapezoid`).
+* **Energía que entra en la tarde:** se integra solo la parte positiva de $q(t)$ entre las 12:00 y las 20:00 del último día, con la regla del trapecio (np.trapezoid).
 * **Reducción del calor:** $\text{reducción} = 100\thinspace \Delta Q/Q_{sin\ PCM}$ (en porcentaje).
 * **Electricidad ahorrada y CO₂ evitado:** $E = \Delta Q/COP$, con $COP = 3{,}2$ [16], y $CO_2 = 0{,}2017\cdot E$ kgCO₂eq/kWh, factor de emisión del Sistema Eléctrico Nacional en 2024 [17].
 * **Amortiguamiento:** reducción de la amplitud de la oscilación diaria del flujo respecto del muro sin PCM.
+
+### Validación
+* **Comparación con Nandy *et al.* [6]:** para poder verificar que los supuestos realizados fueran pertinentes, se resolvió el caso de Nandy *et al.* (20 °C interior, 35 °C exterior, 8 horas), concluyendo que las temperaturas finales del muro difieren en 1,1 °C o menos de las reportadas en su Figura 5.
+* **Caso límite analítico:** para el muro sin PCM en estado estacionario, el flujo analítico $q = U\thinspace (T_{ext} - T_{int})$, con $U = 1/(1/h_{int} + L/k + 1/h_{ext}) = 0{,}324$ W/(m²·K), es de 4,859 W/m², frente a 4,855 W/m² del código (0,09 % de diferencia).
