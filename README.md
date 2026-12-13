@@ -155,3 +155,23 @@ El método FTCS es estable si el número de Fourier cumple $`Fo = \alpha\thinspa
 ### Validación
 * **Comparación con Nandy *et al.* [6]:** para poder verificar que los supuestos realizados fueran pertinentes, se resolvió el caso de Nandy *et al.* (20 °C interior, 35 °C exterior, 8 horas), concluyendo que las temperaturas finales del muro difieren en 1,1 °C o menos de las reportadas en su Figura 5.
 * **Caso límite analítico:** para el muro sin PCM en estado estacionario, el flujo analítico $q = U\thinspace (T_{ext} - T_{int})$, con $U = 1/(1/h_{int} + L/k + 1/h_{ext}) = 0{,}324$ W/(m²·K), es de 4,859 W/m², frente a 4,855 W/m² del código (0,09 % de diferencia).
+
+---
+ 
+## Análisis de independencia de grilla
+ 
+Se repitió el caso de Santiago para el muro con PCM con 26, 51, 101 y 201 nodos, manteniendo $`Fo = 0{,}45`$ (por lo que $`\Delta t`$ disminuye al aumentar el número de nodos). Se simularon 3 días, período en que el PCM ya se funde y solidifica, y se compararon tres resultados del tercer día:
+ 
+| Nodos $`n_x`$ | PCM fundido máximo [%] | T máx. cara exterior [°C] | Amplitud del flujo interior [W/m²] |
+|---|---|---|---|
+| 26 | 41,71 | 28,631 | 0,0686 |
+| 51 | 41,26 | 28,634 | 0,0695 |
+| **101** | **41,04** | **28,636** | **0,0698** |
+| 201 | 40,94 | 28,636 | 0,0699 |
+ 
+**Criterio de convergencia:** se adoptó como criterio que la solución es independiente de la grilla cuando los resultados cambian menos de 1 % al duplicar el número de nodos, ya que diferencias de ese orden no cambian las conclusiones del modelo. Entre 101 y 201 nodos, la fracción fundida máxima cambia un 0,26 %, la amplitud del flujo un 0,10 % y la temperatura de la cara exterior no cambia, por lo que se usan **101 nodos**. 
+<p align="center">
+  <img src="./Resultados/independencia_grilla.png" alt="Independencia de grilla" width="400"/>
+</p>
+ 
+---
