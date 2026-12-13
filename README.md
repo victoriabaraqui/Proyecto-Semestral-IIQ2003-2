@@ -117,7 +117,7 @@ $$T_i^{j+1} = T_i^j + \Delta t\thinspace \alpha_i^j\thinspace \frac{T_{i+1}^j - 
  
 donde la difusividad $\alpha_i^j$ cambia en cada nodo y en cada paso según su temperatura.
 
-Agrupando términos, la temperatura de cada nodo interior en el paso siguiente es una combinación de las temperaturas del nodo y de sus dos vecinos en el paso anterior:
+Agrupando términos:
 
 $$T_i^{j+1} = a_i\thinspace T_{i-1}^j + b_i\thinspace T_i^j + c_i\thinspace T_{i+1}^j$$
 
