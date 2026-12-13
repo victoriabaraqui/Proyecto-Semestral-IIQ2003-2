@@ -266,3 +266,29 @@ Perfiles de temperatura cada una hora en el caso de Nandy *et al.* [6]. El muro 
 * Como mejoras, se propone incluir la radiación solar en la condición de borde exterior, simular un verano completo y evaluar una vivienda sin climatización con ventilación nocturna.
  
 ---
+ 
+## Conclusiones
+ 
+En régimen periódico, el muro de poliuretano con PCM redujo en un 91,5 % el calor que entra a la vivienda durante la tarde de un día caluroso en Santiago y mantuvo la cara interior a temperatura casi constante, al almacenar el calor como calor latente y liberarlo de noche. Sin embargo, este beneficio depende de que la temperatura de fusión del PCM esté cerca de la temperatura interior: a 20 °C, la reducción cae a 14,8 %. Como el muro de PU ya cumple holgadamente la Reglamentación Térmica, el ahorro absoluto es pequeño, por lo que el PCM no reemplaza la aislación, sino que la complementa. El modelo permite evaluar este tipo de soluciones antes de fabricarlas y puede extenderse a otros materiales, espesores o ciudades de Chile.
+ 
+---
+ 
+## Referencias bibliográficas
+1. Ministerio de Energía, "Usos finales y curva de oferta de conservación de la energía en el sector residencial de Chile, 2018: Resumen ejecutivo", 2019. https://www.energia.gob.cl/sites/default/files/documentos/resumen_ejecutivo_caracterizacion_residencial_2018.pdf
+2. P. Ortega, "Cambio climático: hogares chilenos suben en casi 500 % su gasto en aire acondicionado y demanda sigue al alza", La Tercera, 8 ene. 2024. https://www.latercera.com/pulso/noticia/cambio-climatico-hogares-chilenos-suben-en-casi-500-su-gasto-en-aire-acondicionado-y-demanda-sigue-al-alza/NU2GNKNHPVHIVCXTRJ5VCK3A6E/
+3. C. Aguirre Núñez *et al.*, "Vivienda y pobreza energética en Chile: hacia una política integral de habitabilidad", Red de Pobreza Energética, Universidad de Chile, Policy Paper N.° 5, 2026. https://uchile.cl/noticias/243372/mas-de-cinco-millones-de-viviendas-en-chile-enfrentan-brechas-de-habitabili
+4. S. Campos, "Récord en Chile: 2025 fue el año más cálido desde 1961 y se cumple racha de 15 años más calurosos de lo normal", Emol, 13 may. 2026. https://www.emol.com/noticias/Nacional/2026/05/13/1199914/meteorologia-2025-ano-mas-calido.html
+5. I. Cartagenas, "Understanding Phase Change Materials (PCM)", Thermtest, 13 dic. 2024. https://thermtest.com/phase-change-material-pcm
+6. A. Nandy, Y. Houl, W. Zhao y N.A. D'Souza, "Thermal heat transfer and energy modeling through incorporation of phase change materials (PCMs) into polyurethane foam", *Renewable and Sustainable Energy Reviews* 182, 113410 (2023). https://doi.org/10.1016/j.rser.2023.113410
+7. Dirección Meteorológica de Chile, "Temperaturas máximas horarias, estación Quinta Normal (330020), 27-01-2025". https://climatologia.meteochile.gob.cl/application/diarioc/temperaturasMaximasHorarias/13/2025/01/27
+8. Ley N.° 21.455: Ley Marco de Cambio Climático, Ministerio del Medio Ambiente, 13 jun. 2022. https://www.bcn.cl/leychile/navegar?idNorma=1177286
+9. Ministerio de Vivienda y Urbanismo, "Actualización Reglamentación Térmica", DITEC-MINVU, nov. 2025. https://www.minvu.gob.cl/wp-content/uploads/2025/11/Actualizacion-RT_DITEC.pdf
+10. R.B. Bird, W.E. Stewart y E.N. Lightfoot, *Fenómenos de transporte*, 2.ª ed., Limusa, México (2006).
+11. G. Baudoin y G. van Moeseke, "Phase Change Materials in Buildings: Combined Optimisation of Melting-Peak Temperature and Melting Temperature Range", Université catholique de Louvain. https://research.dial.uclouvain.be/bitstreams/a0c13edc-b08e-476e-8e07-bb63e0e4de3a/download
+12. Ministerio de Energía, "23 (simples) consejos para usar bien la energía". https://energia.gob.cl/noticias/nacional/23-simples-consejos-para-usar-bien-la-energia
+13. I.H. Bell, J. Wronski, S. Quoilin y V. Lemort, "Pure and Pseudo-pure Fluid Thermophysical Property Evaluation and the Open-Source Thermophysical Property Library CoolProp", *Industrial & Engineering Chemistry Research* 53(6), 2498–2508 (2014). https://doi.org/10.1021/ie4033999
+14. Ministerio de Vivienda y Urbanismo, Ordenanza General de Urbanismo y Construcciones, artículo 4.1.1. https://www.bcn.cl/leychile/navegar?idNorma=8201
+15. T.L. Bergman, A.S. Lavine, F.P. Incropera y D.P. DeWitt, *Fundamentals of Heat and Mass Transfer*, 7.ª ed., Wiley, Hoboken (2011).
+16. Ministerio de Energía, "Informe Técnico: Estándar Mínimo de Eficiencia Energética, Equipos de Aire Acondicionado", 2017. https://members.wto.org/crnattachments/2017/TBT/CHL/17_3062_00_s.pdf
+17. Comisión Chilena del Cobre (Cochilco), "Emisiones de gases de efecto invernadero asociadas a la minería del cobre al año 2024", 2025. https://www.cochilco.cl/web/download/991/2025/15305/emisiones-de-gases-de-efecto-invernadero-asociadas-a-la-mineria-del-cobre-al-ano-2024.pdf
+ 
