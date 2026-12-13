@@ -144,3 +144,10 @@ $$T_0 = \frac{k(4T_1 - T_2) + 2\Delta x\thinspace h_{int}T_{int}}{3k + 2\Delta x
 El método FTCS es estable si el número de Fourier cumple $Fo = \alpha\thinspace \Delta t/\Delta x^2 \le 0{,}5$ [15]. Como $\hat{c}_{p,ap} \ge \hat{c}_p$, la difusividad máxima ocurre fuera del rango de fusión, $\alpha_{max} = k/(\rho\thinspace \hat{c}_p)$. Se usa $Fo = 0{,}45$ con $\alpha_{max}$, lo que da:
 * $\Delta t = 2{,}78$ s para el muro con PCM.
 * $\Delta t = 1{,}14$ s para el muro sin PCM.
+
+### Cálculo de las métricas
+* **Flujo de calor hacia el interior:** $q(t) = k\thinspace \partial T/\partial x|_{x=0}$, calculado con la misma diferencia de segundo orden (positivo cuando el calor entra a la vivienda).
+* **Energía que entra en la tarde:** se integra solo la parte positiva de $q(t)$ entre las 12:00 y las 20:00 del último día, con la regla del trapecio (`np.trapezoid`).
+* **Reducción del calor:** $\text{reducción} = 100\thinspace \Delta Q/Q_{sin\ PCM}$ (en porcentaje).
+* **Electricidad ahorrada y CO₂ evitado:** $E = \Delta Q/COP$, con $COP = 3{,}2$ [16], y $CO_2 = 0{,}2017\cdot E$ kgCO₂eq/kWh, factor de emisión del Sistema Eléctrico Nacional en 2024 [17].
+* **Amortiguamiento:** reducción de la amplitud de la oscilación diaria del flujo respecto del muro sin PCM.
