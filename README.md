@@ -275,8 +275,8 @@ En régimen periódico, el muro de poliuretano con PCM redujo en un 91,5 % el ca
 
 ## Declaración de IA
 
-Se utilizó la IA Claude para traspasar las ecuaciones del informe y la tabla de parámetros y métricas a formato código de README, para poder incluirlas en este texto. No se utilizó para derivar el modelo ni redactar este documento. 
-* Prompt: "Dame todas las ecuaciones de este informe en formato readme para poder pegarlas en un repositorio de github. También dame la tabla de parámetros y de resultados de las métricas del informe." (junto al archivo del informe final).
+Se utilizó la IA Claude para traspasar las ecuaciones del informe, la tabla de parámetros, métricas y análisis de grilla a formato código de README, para poder incluirlas en este texto. No se utilizó para derivar el modelo ni redactar este documento. 
+* Prompt: "Dame todas las ecuaciones de este informe en formato readme para poder pegarlas en un repositorio de github. También escríbeme las tablas del informe." (junto al archivo del informe final).
 * Detalle de uso: Las ecuaciones del modelo (balances, condiciones de borde e iniciales y la discretización numérica) fueron hechas por el grupo y luego escritas en el informe. La IA solo se usó para transcribirlas al sintaxis adecuado de modo que se vean correctamente en GitHub.
 * Reflexión: La transcripción fue en general precisa y ahorró tiempo de formato, pero de igual manera se revisaron todas las ecuaciones para verificar que sean iguales a las del informe.
 
