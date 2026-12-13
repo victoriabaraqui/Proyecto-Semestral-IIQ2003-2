@@ -31,6 +31,7 @@ El sistema es un muro de espesor $L = 0{,}1$ m de espuma de poliuretano impregna
 <p align="center">
   <img src="./Imágenes/muro.png" alt="Esquema del muro" width="550"/>
 </p>
+con T(x,0) = T_int
  
 Se usa la coordenada $x$ a lo largo del espesor, con $x = 0$ en la cara interior y $x = L$ en la exterior. El modelo es:
 * **Unidimensional:** el espesor es unas 23 veces menor que la altura del muro ($L/H = 0{,}043$), por lo que la temperatura solo varía a través del espesor.
@@ -153,7 +154,7 @@ El método FTCS es estable si el número de Fourier cumple $`Fo = \alpha\thinspa
 * **Amortiguamiento:** reducción de la amplitud de la oscilación diaria del flujo respecto del muro sin PCM.
 
 ### Validación
-* **Comparación con Nandy *et al.* [6]:** para poder verificar que los supuestos realizados fueran pertinentes, se resolvió el caso de Nandy *et al.* (20 °C interior, 35 °C exterior, 8 horas), concluyendo que las temperaturas finales del muro difieren en 1,1 °C o menos de las reportadas en su Figura 5.
+* **Comparación con Nandy *et al.* [6]:** para verificar que el código resuelve correctamente el modelo, se resolvió el caso de Nandy *et al.* (20 °C interior, 35 °C exterior, 8 horas), concluyendo que las temperaturas finales del muro difieren en 1,1 °C o menos de las reportadas en su Figura 5.
 * **Caso límite analítico:** para el muro sin PCM en estado estacionario, el flujo analítico $q = U\thinspace (T_{ext} - T_{int})$, con $U = 1/(1/h_{int} + L/k + 1/h_{ext}) = 0{,}324$ W/(m²·K), es de 4,859 W/m², frente a 4,855 W/m² del código (0,09 % de diferencia).
 
 ---
@@ -206,6 +207,7 @@ Todos los parámetros se definen en la sección 1 del notebook. Por ejemplo:
 * **Temperatura interior:** `T_int` (en kelvin).
 * **Clima:** las temperaturas horarias están en el arreglo `T_horas` (sección 4), por lo que se pueden reemplazar por datos de otro día o de otra ciudad.
 Si se cambia el material, conviene revisar que el número de días simulados (`dias_PCM`) sea mayor que el tiempo característico del nuevo muro.
+
 ---
 ## Resultados
 
