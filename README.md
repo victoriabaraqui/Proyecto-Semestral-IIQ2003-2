@@ -157,7 +157,7 @@ El método FTCS es estable si el número de Fourier cumple $`Fo = \alpha\thinspa
 * **Caso límite analítico:** para el muro sin PCM en estado estacionario, el flujo analítico $q = U\thinspace (T_{ext} - T_{int})$, con $U = 1/(1/h_{int} + L/k + 1/h_{ext}) = 0{,}324$ W/(m²·K), es de 4,859 W/m², frente a 4,855 W/m² del código (0,09 % de diferencia).
 
 ---
- 
+
 ## Análisis de independencia de grilla
  
 Se repitió el caso de Santiago para el muro con PCM con 26, 51, 101 y 201 nodos, manteniendo $`Fo = 0{,}45`$ (por lo que $`\Delta t`$ disminuye al aumentar el número de nodos). Se simularon 3 días, período en que el PCM ya se funde y solidifica, y se compararon tres resultados del tercer día:
@@ -174,4 +174,38 @@ Se repitió el caso de Santiago para el muro con PCM con 26, 51, 101 y 201 nodos
   <img src="./Resultados/independencia_grilla.png" alt="Independencia de grilla" width="400"/>
 </p>
  
+--- 
+## Instrucciones para ejecutar el código
+
+### Requisitos
+* **Python** 3.14.8
+* **NumPy** 2.5.4 (versión 2.0 o superior, por la función `np.trapezoid`)
+* **Matplotlib** 3.11.2
+* **CoolProp** 8.1.0
+
+Las librerías se instalan con:
+```
+pip install -r requirements.txt
+```
+
+### Ejecución
+1. Descargar el repositorio (botón verde **Code** → **Download ZIP**) y descomprimirlo.
+2. Abrir `Proyecto_Fenomenos_final.ipynb` con Jupyter Notebook, JupyterLab o VS Code.
+3. Ejecutar todas las celdas en orden (Kernel → Restart & Run All). La ejecución demora entre 5 y 15 minutos, según el computador.
+4. Las figuras se guardan automáticamente en la carpeta Resultados.
+
+### Funciones principales
+* cp_ap: capacidad calorífica aparente del PCM (usa `F` y `N`).
+* h_natural y h_radiacion: coeficientes de transferencia de calor en las caras del muro.
+* actualizar_bordes: temperaturas de los nodos de borde según las condiciones de borde.
+* flujo_interior: flujo de calor que entra a la vivienda.
+* FTCS: avance de la solución en el tiempo con el método FTCS.
+
+### Cómo cambiar los parámetros
+Todos los parámetros se definen en la sección 1 del notebook. Por ejemplo:
+* **Material:** `k`, `rho`, `cp_s`, `cp_l`, `L_f`, `T_m` y `DT` (muro con PCM) y `k_PU`, `rho_PU`, `cp_PU` (muro sin PCM).
+* **Geometría:** espesor `L` y altura `H` del muro.
+* **Temperatura interior:** `T_int` (en kelvin).
+* **Clima:** las temperaturas horarias están en el arreglo `T_horas` (sección 4), por lo que se pueden reemplazar por datos de otro día o de otra ciudad.
+Si se cambia el material, conviene revisar que el número de días simulados (`dias_PCM`) sea mayor que el tiempo característico del nuevo muro.
 ---
