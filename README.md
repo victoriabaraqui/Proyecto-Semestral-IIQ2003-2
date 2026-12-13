@@ -184,9 +184,7 @@ Se repitió el caso de Santiago para el muro con PCM con 26, 51, 101 y 201 nodos
 * **CoolProp** 8.1.0
 
 Las librerías se instalan con:
-```
 pip install -r requirements.txt
-```
 
 ### Ejecución
 1. Descargar el repositorio (botón verde **Code** → **Download ZIP**) y descomprimirlo.
@@ -208,4 +206,63 @@ Todos los parámetros se definen en la sección 1 del notebook. Por ejemplo:
 * **Temperatura interior:** `T_int` (en kelvin).
 * **Clima:** las temperaturas horarias están en el arreglo `T_horas` (sección 4), por lo que se pueden reemplazar por datos de otro día o de otra ciudad.
 Si se cambia el material, conviene revisar que el número de días simulados (`dias_PCM`) sea mayor que el tiempo característico del nuevo muro.
+---
+## Resultados
+
+Todas las figuras se encuentran en la carpeta [Resultados](./Resultados).
+ 
+### Flujo de calor hacia la vivienda
+Sin PCM, el flujo sigue a la temperatura exterior: el calor entra durante la tarde, con un máximo cerca de las 18:30, y sale de noche. Con PCM, el flujo casi no varía en todo el día.
+ 
+<p align="center">
+  <img src="./Resultados/flujo_santiago.png" alt="Flujo de calor" width="550"/>
+</p>
+ 
+### Temperatura dentro del muro
+Sin PCM, la variación de la temperatura exterior atraviesa todo el muro. Con PCM, el calor solo penetra los primeros centímetros y el resto del muro se mantiene dentro del rango de fusión (líneas segmentadas). Esto se explica con que el PCM absorbe el calor de la tarde fundiéndose, en lugar de calentarse, y lo libera de noche al solidificarse.
+ 
+<p align="center">
+  <img src="./Resultados/mapa_temperatura_santiago.png" alt="Mapa de temperatura" width="700"/>
+</p>
+ 
+### Cara interior y fracción fundida
+Con PCM, la cara interior se mantiene cerca de 24,2 °C, mientras que sin PCM varía entre 22,4 y 25,7 °C. El PCM se funde entre un 19 y un 45 % y se recupera cada noche, por lo que funciona de forma estable día a día.
+ 
+<p align="center">
+  <img src="./Resultados/cara_interior_y_fusion.png" alt="Cara interior y fracción fundida" width="700"/>
+</p>
+ 
+### Métricas del caso de Santiago (último día, por m² de muro)
+ 
+| Métrica | Sin PCM | Con PCM |
+|---|---|---|
+| Energía que entra en la tarde, 12:00 a 20:00 (kJ/m²) | 63,4 | 5,4 |
+| Energía que entra en el día completo (kJ/m²) | 76,2 | 15,0 |
+| Amplitud de la oscilación del flujo (W/m²) | 2,84 | 0,05 |
+| Temperatura máxima de la cara interior (°C) | 25,7 | 24,2 |
+| **Reducción del calor en la tarde** | | **91,5 %** |
+| **Amortiguamiento del flujo** | | **98,4 %** |
+| Electricidad ahorrada | | 0,0050 kWh/m² por día |
+| CO₂ evitado | | 0,0010 kgCO₂eq/m² por día |
+ 
+El ahorro absoluto es pequeño porque el muro de PU sin PCM ya aísla bien ($`U \approx 0{,}32`$ W/(m²·K), bajo el máximo de 0,80 W/(m²·K) de la zona D [9]). Por lo tanto, el aporte del PCM no es aislar más, sino amortiguar el calor de las horas más calurosas.
+ 
+### Efecto de la temperatura interior
+El buen desempeño a 24 °C se debe a que esa temperatura está dentro del rango de fusión y es casi igual a la temperatura exterior promedio (24,2 °C). Al bajar la temperatura interior, el beneficio disminuye: la reducción en la tarde cae a 53,7 % a 22 °C y a 14,8 % a 20 °C. Además, a 20 °C el muro con PCM deja entrar más calor que el muro sin PCM en el día completo, porque conduce el calor 4,6 veces mejor que el PU solo. Esto sugiere que el PCM es más efectivo cuando su temperatura de fusión es cercana a la temperatura a la que se mantiene la vivienda. En cambio, al variar $`\Delta T`$ entre 1 y 3 K, la reducción se mantiene sobre 90 %. 
+<p align="center">
+  <img src="./Resultados/escenario_temperatura_interior.png" alt="Efecto de la temperatura interior" width="450"/>
+</p>
+ 
+### Validación
+Perfiles de temperatura cada una hora en el caso de Nandy *et al.* [6]. El muro con PCM se calienta más lento, porque parte del calor se usa en fundir el PCM.
+ 
+<p align="center">
+  <img src="./Resultados/validacion_perfiles.png" alt="Validación" width="700"/>
+</p>
+ 
+### Limitaciones del modelo
+* No se considera la radiación solar directa sobre el muro, al igual que en [6]. Con sol, la cara exterior se calentaría más y el PCM podría fundirse por completo, por lo que los resultados son optimistas.
+* Se supone una vivienda climatizada a temperatura constante, un solo día de calor repetido y propiedades constantes.
+* Como mejoras, se propone incluir la radiación solar en la condición de borde exterior, simular un verano completo y evaluar una vivienda sin climatización con ventilación nocturna.
+ 
 ---
