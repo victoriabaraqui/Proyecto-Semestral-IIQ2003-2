@@ -272,7 +272,15 @@ Perfiles de temperatura cada una hora en el caso de Nandy *et al.* [6]. El muro 
 En régimen periódico, el muro de poliuretano con PCM redujo en un 91,5 % el calor que entra a la vivienda durante la tarde de un día caluroso en Santiago y mantuvo la cara interior a temperatura casi constante, al almacenar el calor como calor latente y liberarlo de noche. Sin embargo, este beneficio depende de que la temperatura de fusión del PCM esté cerca de la temperatura interior: a 20 °C, la reducción cae a 14,8 %. Como el muro de PU ya cumple holgadamente la Reglamentación Térmica, el ahorro absoluto es pequeño, por lo que el PCM no reemplaza la aislación, sino que la complementa. El modelo permite evaluar este tipo de soluciones antes de fabricarlas y puede extenderse a otros materiales, espesores o ciudades de Chile.
  
 ---
- 
+
+## Declaración de IA
+
+Se utilizó la IA Claude para traspasar las ecuaciones del informe a formato código de README, para poder incluirlas en este texto. No se utilizó para derivar el modelo ni redactar este documento. 
+* Prompt: "Dame todas las ecuaciones de este informe en formato readme para poder pegarlas en un repositorio de github" (junto al archivo del informe final).
+* Detalle de uso: Las ecuaciones del modelo (balances, condiciones de borde e iniciales y la discretización numérica) fueron hechas por el grupo y luego escritas en el informe. La IA solo se usó para transcribirlas al sintaxis adecuado de modo que se vean correctamente en GitHub.
+* Reflexión: La transcripción fue en general precisa y ahorró tiempo de formato, pero de igual manera se revisaron todas las ecuaciones para verificar que sean iguales a las del informe.
+
+---
 ## Referencias bibliográficas
 1. Ministerio de Energía, "Usos finales y curva de oferta de conservación de la energía en el sector residencial de Chile, 2018: Resumen ejecutivo", 2019. https://www.energia.gob.cl/sites/default/files/documentos/resumen_ejecutivo_caracterizacion_residencial_2018.pdf
 2. P. Ortega, "Cambio climático: hogares chilenos suben en casi 500 % su gasto en aire acondicionado y demanda sigue al alza", La Tercera, 8 ene. 2024. https://www.latercera.com/pulso/noticia/cambio-climatico-hogares-chilenos-suben-en-casi-500-su-gasto-en-aire-acondicionado-y-demanda-sigue-al-alza/NU2GNKNHPVHIVCXTRJ5VCK3A6E/
