@@ -117,15 +117,7 @@ $$T_i^{j+1} = T_i^j + \Delta t\thinspace \alpha_i^j\thinspace \frac{T_{i+1}^j - 
  
 donde la difusividad $\alpha_i^j$ cambia en cada nodo y en cada paso según su temperatura.
 
-Agrupando términos:
-
-$$T_i^{j+1} = a_i\thinspace T_{i-1}^j + b_i\thinspace T_i^j + c_i\thinspace T_{i+1}^j$$
-
-con los coeficientes:
-
-$$a_i = c_i = Fo_i = \frac{\alpha_i^j\thinspace \Delta t}{\Delta x^2}, \qquad b_i = 1 - 2\thinspace Fo_i$$
-
-donde $Fo_i$ es el número de Fourier local de cada nodo. Como $\alpha_i^j$ depende de la temperatura, estos coeficientes cambian en cada nodo y en cada paso de tiempo. En el código, esto se escribe en forma matricial, como visto en el curso:
+Como $\alpha_i^j$ depende de la temperatura, estos coeficientes cambian en cada nodo y en cada paso de tiempo. En el código, esto se escribe en forma matricial, como visto en el curso:
  
 $$\mathbf{T}^{j+1} = \mathbf{T}^j + \Delta t\thinspace \boldsymbol{\alpha}^j \circ \left(\mathbf{A}\thinspace \mathbf{T}^j\right)$$
  
