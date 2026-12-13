@@ -31,7 +31,6 @@ El sistema es un muro de espesor $L = 0{,}1$ m de espuma de poliuretano impregna
 <p align="center">
   <img src="./Imágenes/muro.png" alt="Esquema del muro" width="550"/>
 </p>
-con T(x,0) = T_int
  
 Se usa la coordenada $x$ a lo largo del espesor, con $x = 0$ en la cara interior y $x = L$ en la exterior. El modelo es:
 * **Unidimensional:** el espesor es unas 23 veces menor que la altura del muro ($L/H = 0{,}043$), por lo que la temperatura solo varía a través del espesor.
