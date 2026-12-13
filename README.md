@@ -145,7 +145,7 @@ El método FTCS es estable si el número de Fourier cumple $`Fo = \alpha\thinspa
 * **Amortiguamiento:** reducción de la amplitud de la oscilación diaria del flujo respecto del muro sin PCM.
 
 ### Validación
-* **Comparación con Nandy *et al.* [6]:** para verificar que el código resuelve correctamente el modelo, se resolvió el caso de Nandy *et al.* (20 °C interior, 35 °C exterior, 8 horas), concluyendo que las temperaturas finales del muro difieren en 1,1 °C o menos de las reportadas en su Figura 5.
+* **Comparación con Nandy *et al.* [6]:** para verificar que el código resuelve correctamente el modelo, se resolvió el caso de Nandy *et al.* (20 °C interior, 35 °C exterior, 8 horas), concluyendo que las temperaturas finales del muro difieren en 1,1 °C o menos de las reportadas en su Figura 2.
 * **Caso límite analítico:** para el muro sin PCM en estado estacionario, el flujo analítico $q = U\thinspace (T_{ext} - T_{int})$, con $U = 1/(1/h_{int} + L/k + 1/h_{ext}) = 0{,}324$ W/(m²·K), es de 4,859 W/m², frente a 4,855 W/m² del código (0,09 % de diferencia).
 
 ---
